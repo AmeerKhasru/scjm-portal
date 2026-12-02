@@ -7,7 +7,7 @@ import { seedDefaultAdmin } from './utils/seedAdmin.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import khutbahRoutes from './modules/khutbah/khutbah.routes.js';
 import communityRoutes from './modules/community/community.routes.js';
-
+import campaignRoutes from './modules/campaign/campaign.routes.js';
 dotenv.config();
 
 const app = express();
@@ -36,6 +36,9 @@ app.get('/api/v1/health', (_req: Request, res: Response) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/khutbahs', khutbahRoutes);
 app.use('/api/v1/community', communityRoutes);
+app.use('/api/v1/campaigns', campaignRoutes);
+
+
 
 // 404 Handler for unknown routes
 app.use((_req: Request, res: Response) => {
