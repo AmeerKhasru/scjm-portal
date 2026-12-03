@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS mosque_events (
     description_bn TEXT,
     description_en TEXT,
     event_datetime TIMESTAMPTZ NOT NULL,
-    location_bn VARCHAR(150) DEFAULT 'সাদেক নগর কেন্দ্রীয় জামে মসজিদ',
+    location_bn VARCHAR(150) DEFAULT 'সাদেক নগর কেন্দ্রীয় জামে মসজিদ',
     location_en VARCHAR(150) DEFAULT 'Sadek Nagar Central Jame Mosque',
     is_published BOOLEAN NOT NULL DEFAULT TRUE,
     created_by UUID REFERENCES users(id),
@@ -200,10 +200,10 @@ CREATE TABLE IF NOT EXISTS ledger_transactions (
 
 -- Seed Default Funds
 INSERT INTO funds (code, name_bn, name_en)
-VALUES 
+VALUES
   ('GENERAL', 'সাধারণ দান তহবিল', 'General Donation Fund'),
   ('ZAKAT', 'যাকাত তহবিল', 'Zakat Fund'),
-  ('DEVELOPMENT', 'মসজিদ উন্নয়ন ও নির্মাণ তহবিল', 'Development & Construction Fund')
+  ('DEVELOPMENT', 'মসজিদ উন্নয়ন ও নির্মাণ তহবিল', 'Development & Construction Fund')
 ON CONFLICT (code) DO NOTHING;
 `;
 
@@ -216,3 +216,6 @@ export const initializeDatabase = async (): Promise<void> => {
     throw error;
   }
 };
+
+export const initDb = initializeDatabase;
+export default initializeDatabase;
