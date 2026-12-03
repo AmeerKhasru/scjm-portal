@@ -9,6 +9,7 @@ import khutbahRoutes from './modules/khutbah/khutbah.routes.js';
 import communityRoutes from './modules/community/community.routes.js';
 import campaignRoutes from './modules/campaign/campaign.routes.js';
 import qnaRoutes from './modules/qna/qna.routes.js';
+import financeRoutes from './modules/finance/finance.routes.js';
 
 
 dotenv.config();
@@ -41,6 +42,7 @@ app.use('/api/v1/khutbahs', khutbahRoutes);
 app.use('/api/v1/community', communityRoutes);
 app.use('/api/v1/campaigns', campaignRoutes);
 app.use('/api/v1/qna', qnaRoutes);
+app.use('/api/v1/finance', financeRoutes);
 
 
 
