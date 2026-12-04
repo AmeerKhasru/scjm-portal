@@ -41,7 +41,7 @@ export const Navbar: React.FC = () => {
           </div>
           <div>
             <h1 className="text-base font-bold leading-tight text-slate-100 sm:text-lg">
-              {t('সাদেক নগর কেন্দ্রীয় জামে মসজিদ', 'Sadek Nagar Central Jame Mosque')}
+              {t('ছাদেক নগর কেন্দ্রীয় জামে মসজিদ', 'Sadek Nagar Central Jame Mosque')}
             </h1>
             <p className="flex items-center gap-1 text-xs text-emerald-400">
               <Moon className="h-3 w-3" />

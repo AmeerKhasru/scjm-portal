@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 export type Language = 'bn' | 'en';
 
@@ -7,12 +7,15 @@ interface LanguageContextType {
   toggleLanguage: () => void;
   setLang: (lang: Language) => void;
   t: (bn: string, en: string) => string;
-  pick: <T extends Record<string, any>>(item: T | null | undefined, fieldPrefix: string) => string;
+  pick: <T extends object>(
+    item: T | null | undefined,
+    fieldPrefix: string
+  ) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     const saved = localStorage.getItem('scjm_lang');
     return saved === 'en' || saved === 'bn' ? saved : 'bn';
@@ -26,18 +29,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLang = (newLang: Language) => setLangState(newLang);
   const toggleLanguage = () => setLangState((prev) => (prev === 'bn' ? 'en' : 'bn'));
 
-  // স্ট্যাটিক UI টেক্সটের জন্য
   const t = (bn: string, en: string) => (lang === 'bn' ? bn : en);
 
-  // ব্যাকএন্ড অবজেক্ট থেকে স্বয়ংক্রিয়ভাবে _bn বা _en ফিল্ড নেওয়ার জন্য
-  const pick = <T extends Record<string, any>>(
+  const pick = <T extends object>(
     item: T | null | undefined,
     fieldPrefix: string
   ): string => {
     if (!item) return '';
-    const primary = item[`${fieldPrefix}_${lang}`];
-    const fallback = item[`${fieldPrefix}_${lang === 'bn' ? 'en' : 'bn'}`];
-    return primary || fallback || '';
+    const record = item as Record<string, unknown>;
+    const primary = record[`${fieldPrefix}_${lang}`];
+    const fallback = record[`${fieldPrefix}_${lang === 'bn' ? 'en' : 'bn'}`];
+    return String(primary || fallback || '');
   };
 
   return (
@@ -45,10 +47,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       {children}
     </LanguageContext.Provider>
   );
-};
+}
 
-export const useLanguage = () => {
+// eslint-disable-next-line react-refresh/only-export-components
+export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used within LanguageProvider');
   return context;
-};
+}
