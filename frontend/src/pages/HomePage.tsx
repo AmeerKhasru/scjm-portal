@@ -134,7 +134,7 @@ export function HomePage() {
             <span>
               {schedule
                 ? pick(schedule, 'hijri_date')
-                : t('সাদেক নগর কেন্দ্রীয় জামে মসজিদ পোর্টাল', 'Sadek Nagar Central Jame Mosque Portal')}
+                : t('ছাদেক নগর কেন্দ্রীয় জামে মসজিদ পোর্টাল', 'Sadek Nagar Central Jame Mosque Portal')}
             </span>
           </div>
 
